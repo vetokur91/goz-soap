@@ -82,6 +82,25 @@ footer{margin-top:30px;font-size:12px;color:var(--mute);text-align:center}
 .chip.sm{min-height:34px;padding:6px 12px;font-size:14px}
 .eyerow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
 [hidden]{display:none!important}
+.seclab{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:750;font-size:15px;margin:0 0 8px}
+.seclab small{font-weight:400;color:var(--mute);font-size:12.5px}
+.badge.sm{width:28px;height:28px;font-size:15px;border-radius:8px}
+.grp{border:1px solid var(--line);border-radius:14px;margin:8px 0;background:var(--bg);overflow:hidden}
+.grp-h{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:10px;row-gap:2px;align-items:center;text-align:left;border:0;background:var(--card);padding:12px 14px;font:inherit;color:var(--ink);cursor:pointer;min-height:58px}
+.grp-t{font-weight:700;font-size:16px;grid-column:1;grid-row:1}
+.grp-s{grid-column:1;grid-row:2;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grp-c{grid-column:2;grid-row:1/3;font-size:13px;font-weight:700;color:var(--mute);border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:3px 10px;min-width:42px;text-align:center}
+.grp-c.part{color:var(--amber);border-color:var(--amber)}
+.grp-c.done{background:var(--teal);border-color:var(--teal);color:var(--on)}
+.chev{grid-column:3;grid-row:1/3;font-size:24px;line-height:1;color:var(--mute);transition:transform .2s}
+.grp.open{border-color:var(--teal)}
+.grp.open .chev{transform:rotate(90deg);color:var(--teal)}
+.grp-b{display:none;padding:0 14px 14px}
+.grp.open .grp-b{display:block}
+.grp-n{width:100%;margin-top:10px}
+.grp-h.flash{animation:parla 2.2s ease-out}
+.grp-h:focus-visible{outline:2px solid var(--teal);outline-offset:-2px}
+@media (prefers-reduced-motion:reduce){.chev{transition:none}.grp-h.flash{animation:none}}
 .labup{margin-top:10px;display:grid;gap:6px}
 .labup .hint{font-size:12.5px;color:var(--mute)}
 .lablist{display:grid;gap:6px}
@@ -116,9 +135,9 @@ footer{margin-top:30px;font-size:12px;color:var(--mute);text-align:center}
   <header>
     <div class="k">GÖZ KONSÜLTASYONU</div>
     <h1>SOAP Formu</h1>
-    <p>Fotoğrafı ekleyin, bulguları işaretleyin ya da 🎤 düğmesine basıp söyleyin. Form, yapay zekaya gönderilecek metni sizin için hazırlar.</p>
+    <p>Bölümlere dokunarak doldurun ya da 🎤 ile söyleyin. Form, yapay zekaya gidecek metni hazırlar.</p>
   </header>
-  <div class="note">🔒 Form bilgileri telefonunuzdan çıkmaz (sesli girişte ses, telefonun ses tanıma hizmetiyle yazıya çevrilir). <b>Sahip adı, telefon, çip no yazmayın.</b> Fotoğrafta etiket ya da dosya numarası görünmesin.</div>
+  <div class="note">🔒 Bilgiler telefonunuzda kalır; sesli girişte ses, telefonun ses tanıma hizmetiyle yazıya çevrilir. <b>Sahip adı, telefon, çip no yazmayın.</b></div>
 
   <section class="sec">
     <div class="sec-h"><div class="badge">📷</div><h2>Fotoğraflar<small>En fazla 3 · Gözü kadrajı dolduracak şekilde, net çekin</small></h2></div>
@@ -127,26 +146,22 @@ footer{margin-top:30px;font-size:12px;color:var(--mute);text-align:center}
   </section>
 
   <section class="sec">
-    <div class="sec-h"><div class="badge">S</div><h2>Hasta ve öykü<small>Signalment ve sahibin anlattıkları</small></h2></div>
+    <div class="seclab"><span class="badge sm">S</span>Hasta ve öykü</div>
     <div id="S"></div>
   </section>
 
   <section class="sec">
-    <div class="sec-h"><div class="badge">O</div><h2>Muayene ve testler<small>Yapmadığınız testi “Yapılmadı” olarak işaretleyin</small></h2></div>
+    <div class="seclab"><span class="badge sm">O</span>Muayene ve testler<small>yapmadığınız test için “Yapılmadı”</small></div>
     <div id="O"></div>
   </section>
 
   <section class="sec">
-    <div class="sec-h"><div class="badge">A</div><h2>Değerlendirme<small>Bilerek boş bırakılır</small></h2></div>
-    <div class="fixed">Tahmininizi yazmayın. Yapay zeka sizin tahmininize göre cevabını değiştirebilir.</div>
+    <div class="seclab"><span class="badge sm">A</span><span class="badge sm">P</span>Değerlendirme ve plan</div>
+    <div class="grp" id="gAP"><button class="grp-h" type="button"><span class="grp-t">Metne otomatik eklenir</span><span class="grp-s">A boş bırakılır · P: yapay zekadan istenenler</span><span class="grp-c">oto</span><span class="chev">›</span></button>
+      <div class="grp-b"><div class="fixed" style="margin-top:12px"><b>A:</b> Tahmininizi yazmayın; yapay zeka tahmininize göre cevabını değiştirebilir.</div><div class="fixed" style="margin-top:8px"><b>P:</b><ol id="plist"></ol></div></div></div>
   </section>
 
-  <section class="sec">
-    <div class="sec-h"><div class="badge">P</div><h2>Yapay zekadan istenenler<small>Metne otomatik eklenir</small></h2></div>
-    <div class="fixed"><ol id="plist"></ol></div>
-  </section>
-
-  <footer>Yapay zekanın cevabı tanı değildir; karar hekimindir.<br>Doç. Dr. Sıtkıcan Okur · TuVECCA 2026</footer>
+  <footer>Yapay zekanın cevabı tanı değildir; karar hekimindir.<br>Doç. Dr. Sıtkıcan Okur</footer>
 </div>
 
 <div class="wrap" id="out">
@@ -268,6 +283,7 @@ function sync(id){
   if(u.eye) u.eye.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on', x.textContent===st[id+'_g']));
 }
 function changed(id){
+  grpPlanla();
   if(id==='goz'||(F(id)||{}).eye) eyeRows();
   if(id==='imkan') drawP();
 }
@@ -330,8 +346,40 @@ function buildField(f){
 function eyeRows(){ O_FIELDS.filter(f=>f.eye).forEach(f=>{ UI[f.id].eye.hidden = st.goz!=='İki göz' || !(st[f.id] && [...st[f.id]].some(x=>!SOLO.includes(x)&&x!=='Değerlendirilemedi')); }); }
 function kisitli(){ return st.imkan && st.imkan.size ? [...st.imkan] : null; }
 function drawP(){ const L=kisitli()?P_KISITLI:P_LIST; const ol=$('#plist'); ol.innerHTML=''; L.forEach(p=>ol.appendChild(el('li','',p))); }
-S_FIELDS.forEach(f=>$('#S').appendChild(buildField(f)));
-O_FIELDS.forEach(f=>$('#O').appendChild(buildField(f)));
+const GROUPS=[
+  {id:'g1',in:'S',t:'Hasta',ids:['tur','irk','yas','cins','kisir']},
+  {id:'g2',in:'S',t:'Şikayet ve öykü',ids:['goz','sikayet','sure','bas','travma']},
+  {id:'g3',in:'S',t:'Genel durum ve ilaçlar',ids:['genel','yasam','asi','ilac','ek']},
+  {id:'g4',in:'O',t:'Refleksler, ağrı, akıntı',ids:['tehdit','pupil','pir','agri','akinti']},
+  {id:'g5',in:'O',t:'Ön segment',ids:['kapak','konj','kornea','onkamara','iris']},
+  {id:'g6',in:'O',t:'Göz testleri',ids:['schirmer','flor','gib','fundus']},
+  {id:'g7',in:'O',t:'Göz dışı ve sistemik',ids:['gozdisi','mukoza','tansiyon','kan','diger']},
+  {id:'g8',in:'O',t:'Klinikte olmayan cihazlar',ids:['imkan'],opt:1}
+];
+function grpAc(id,ac){
+  document.querySelectorAll('.grp').forEach(g=>{ if(g.id!==id) g.classList.remove('open'); });
+  const g=document.getElementById(id); if(!g) return; g.classList.toggle('open',ac); g.querySelector('.grp-h').setAttribute('aria-expanded',ac?'true':'false');
+  if(ac) setTimeout(()=>{ const y=g.getBoundingClientRect().top+scrollY-12; window.scrollTo({top:y,behavior:'smooth'}); },30);
+}
+GROUPS.forEach((g,i)=>{
+  const sec=el('div','grp'); sec.id=g.id; g.el=sec;
+  const h=el('button','grp-h',`<span class="grp-t">${g.t}</span><span class="grp-s"></span><span class="grp-c"></span><span class="chev">›</span>`); h.type='button'; h.setAttribute('aria-expanded','false');
+  h.onclick=()=>grpAc(g.id,!sec.classList.contains('open'));
+  const body=el('div','grp-b'); g.ids.forEach(id=>body.appendChild(buildField(F(id))));
+  const nx=GROUPS[i+1]; const n=el('button','btn s grp-n', nx?`Sonraki: ${nx.t} →`:'Tamam, kapat'); n.type='button'; n.onclick=()=>nx?grpAc(nx.id,true):grpAc(g.id,false); body.appendChild(n);
+  sec.append(h,body); $('#'+g.in).appendChild(sec);
+});
+{ const ap=$('#gAP'); ap.querySelector('.grp-h').onclick=()=>grpAc('gAP',!ap.classList.contains('open')); }
+let _gu=0;
+const SUMLAB={kisir:'Kısır',goz:'Göz',travma:'Travma',bas:'Başlangıç',yasam:'Yaşam',asi:'Aşı',ilac:'İlaç',tehdit:'Tehdit',pupil:'Pupil',pir:'Işık refleksi',agri:'Ağrı',akinti:'Akıntı',kapak:'Kapak',konj:'Konj.',kornea:'Kornea',onkamara:'Ön kamara',iris:'İris/lens',schirmer:'Schirmer',flor:'Floresein',gib:'GİB',fundus:'Fundus',gozdisi:'Göz dışı',mukoza:'Mukoza',tansiyon:'SKB',kan:'Kan'};
+function grpGuncelle(){ GROUPS.forEach(g=>{ const v=g.ids.map(id=>{ const x=val(F(id)); return x?(SUMLAB[id]?SUMLAB[id]+': '+x:x):''; }).filter(Boolean); const c=g.el.querySelector('.grp-c'), sm=g.el.querySelector('.grp-s');
+  sm.textContent = v.length ? v.join(' · ') : (g.opt?'Hepsi var (boş bırakabilirsiniz)':'Dokunup doldurun');
+  if(g.opt){ c.textContent=v.length?'✓':'—'; c.classList.toggle('done',!!v.length); }
+  else { c.textContent=v.length===g.ids.length?'✓':`${v.length}/${g.ids.length}`; c.classList.toggle('done',v.length===g.ids.length); c.classList.toggle('part',v.length>0&&v.length<g.ids.length); } }); }
+function grpPlanla(){ clearTimeout(_gu); _gu=setTimeout(grpGuncelle,60); }
+document.addEventListener('input',grpPlanla); document.addEventListener('click',grpPlanla);
+function grpParla(ids){ new Set(ids.map(id=>GROUPS.find(g=>g.ids.includes(id))).filter(Boolean)).forEach(g=>{ const h=g.el.querySelector('.grp-h'); h.classList.remove('flash'); void h.offsetWidth; h.classList.add('flash'); }); }
+grpGuncelle(); grpAc('g1',false); document.getElementById('g1').classList.add('open'); document.querySelector('#g1 .grp-h').setAttribute('aria-expanded','true');
 drawP();
 
 
@@ -518,7 +566,7 @@ async function copyText(){
 const ICON={c:'⛔',w:'⚠️',i:'👁️'};
 async function hazirla(){
   const d=collect();
-  if(!d.S.tur){ toast('En azından türü seçin'); window.scrollTo({top:$('#S').offsetTop-80,behavior:'smooth'}); return; }
+  if(!d.S.tur){ toast('En azından türü seçin'); grpAc('g1',true); return; }
   TEXT=buildText(d);
   $('#prev').textContent=TEXT;
   const R=kurallar();
@@ -788,6 +836,7 @@ function sesBaslat(){
 function sesSonuc(t,komut){
   const r=t?sesCoz(t):{done:[],hit:[]};
   r.hit.forEach(id=>{ const b=UI[id]&&(UI[id].ch||UI[id].inp||UI[id].na); const box=b&&b.closest('.f'); if(box){ box.classList.remove('flash'); void box.offsetWidth; box.classList.add('flash'); } });
+  grpGuncelle(); grpParla(r.hit);
   if(komut){
     sesKapat();
     if(!st.tur){ toast('Hazırlamak için en azından türü söyleyin'); soyle('Hazırlamak için en azından türü söyleyin.'); return; }
